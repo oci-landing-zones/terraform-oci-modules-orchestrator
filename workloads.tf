@@ -38,7 +38,7 @@ module "oci_lz_oke_v2" {
   cluster_configuration   = each.value.cluster_configuration
   workers_configuration   = try(each.value.workers_configuration, null)
   compartments_dependency = local.compartments_dependency
-  network_dependency      = local.network_dependency
+  network_dependency      = local.network_foundation_dependency
   kms_dependency          = local.kms_dependency
 }
 
@@ -62,7 +62,7 @@ module "oci_lz_autonomous_recovery_service" {
 
   autonomous_recovery_service_configuration = var.autonomous_recovery_service_configuration
   compartments_dependency                   = local.compartments_dependency
-  network_dependency                        = local.network_dependency
+  network_dependency                        = local.network_foundation_dependency
 }
 
 module "oci_lz_cloud_exadata_database" {
@@ -98,7 +98,7 @@ module "oci_lz_autonomous_databases" {
   tenancy_ocid                       = var.tenancy_ocid
   autonomous_databases_configuration = var.autonomous_databases_configuration
   compartments_dependency            = local.compartments_dependency
-  network_dependency                 = local.network_dependency
+  network_dependency                 = local.network_foundation_dependency
   kms_dependency                     = local.kms_dependency
   vaults_dependency                  = local.vaults_dependency
   databases_dependency               = local.databases_dependency
