@@ -1,3 +1,9 @@
+# Unreleased - 2.4.2
+
+## Fixes
+
+1. Replacing a subnet route-table attachment now leaves the subnet associated with the route table specified by `route_table_key`. Previously, the subnet could revert to the VCN default route table, causing Terraform to plan the same replacement again.
+
 # November 4, 2026 Release Notes - 2.4.1
 
 ## Fixes
