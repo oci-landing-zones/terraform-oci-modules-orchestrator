@@ -24,7 +24,8 @@ Repository | Referenced Tags/Branches
 [Workloads](https://github.com/oci-landing-zones/terraform-oci-modules-workloads) | [v0.2.9 tag](https://github.com/oci-landing-zones/terraform-oci-modules-workloads/releases/tag/v0.2.9)
 [OKE Deployments](https://github.com/oci-landing-zones/terraform-oci-modules-workloads/tree/v0.3.0/cis-oke) | v0.3.0
 [OCVS Workloads](https://github.com/oci-landing-zones/terraform-oci-workloads-ocvs) | [v1.1.0 tag](https://github.com/oci-landing-zones/terraform-oci-workloads-ocvs/releases/tag/v1.1.0)
-[Exadata Database](https://github.com/oci-landing-zones/terraform-oci-modules-exadata/tree/release-1.2.0/exadata-database) | [release-1.2.0 branch](https://github.com/oci-landing-zones/terraform-oci-modules-exadata/tree/release-1.2.0)
+[Exadata Database](https://github.com/oci-landing-zones/terraform-oci-modules-oracle-database/tree/exascale-v1/exadata-database) | [exascale-v1 integration branch](https://github.com/oci-landing-zones/terraform-oci-modules-oracle-database/tree/exascale-v1)
+[ExaDB-XS](https://github.com/oci-landing-zones/terraform-oci-modules-oracle-database/tree/exascale-v1/exadb-xs) | [exascale-v1 integration branch](https://github.com/oci-landing-zones/terraform-oci-modules-oracle-database/tree/exascale-v1)
 [Autonomous Database](https://github.com/oci-landing-zones/terraform-oci-modules-exadata/tree/release-1.2.0/autonomous-database) | [release-1.2.0 branch](https://github.com/oci-landing-zones/terraform-oci-modules-exadata/tree/release-1.2.0)
 [Autonomous Recovery Service](https://github.com/oci-landing-zones/terraform-oci-modules-exadata/tree/release-1.2.0/autonomous-recovery-service) | [release-1.2.0 branch](https://github.com/oci-landing-zones/terraform-oci-modules-exadata/tree/release-1.2.0)
 
@@ -40,7 +41,7 @@ Tag namespaces and definitions precede compartments. Each tag default uses its t
 
 This module requires Terraform binary version 1.5.0 or greater.
 
-The OCI Terraform Provider version must be 6.29.0 or greater.
+The OCI Terraform Provider version must be 8.0.0 or greater, as required by the referenced Database modules.
 
 ### IAM Permissions
 
@@ -56,11 +57,21 @@ Below are the output file names that are generated for the respective configurat
 
 **Notes for Exadata Cloud Service:**
 
-- With Exadata Database v1.2.0, `cloud_exadata_database_output.json` is a dependency artifact for downstream Exadata stacks. It contains the canonical `cloud_exadata_infrastructures`, `cloud_vm_clusters`, `database_homes`, `databases`, and `pluggable_databases` maps.
+- The integration uses `terraform-oci-modules-oracle-database` at `exascale-v1` for Exadata-D and ExaDB-XS. Before releasing the Orchestrator, replace both branch references with a published module tag containing these changes.
+- `cloud_exadata_database_configuration` accepts optional `exascale_db_storage_vaults_configuration`. Exadata-D VM Clusters may use a vault or retain the existing no-vault configuration.
+- `cloud_exadata_database_output.json` is a dependency artifact for downstream Exadata stacks. It contains the canonical `cloud_exadata_infrastructures`, `cloud_vm_clusters`, `exascale_db_storage_vaults`, `database_homes`, `databases`, and `pluggable_databases` maps. RMS Facade also publishes outputs for configurations that create only vaults when saving outputs is enabled.
 - Terraform root callers can pass either that JSON file path or the equivalent HCL object through `exadata_database_dependency`. RMS Facade callers add the JSON or YAML output file to the dependency files configured for their selected dependency source.
 - Downstream configurations may then reference upstream Exadata resources by logical key wherever the backing module accepts an Exadata dependency, including VM Cluster infrastructure, DB Home VM Cluster, CDB DB Home or source database, and PDB container or clone source.
 - DB Home and CDB `kms_key_id` values may be literal key OCIDs or logical keys from `keys_output.json` / `kms_dependency`; the Orchestrator forwards the normalized KMS dependency to Exadata Database without owning its resolution or validation semantics.
-- For Orchestrator usage, Exadata Cloud Service module inputs must be nested under `cloud_exadata_database_configuration`. Upstream `terraform-oci-modules-exadata` examples expose `cloud_exadata_infrastructures_configuration`, `cloud_vm_clusters_configuration`, `cloud_db_homes_configuration`, `databases_configuration`, and `pluggable_databases_configuration` as top-level module variables; when using this Orchestrator/RMS facade, wrap those objects under `cloud_exadata_database_configuration`.
+- For Orchestrator usage, Exadata Cloud Service module inputs must be nested under `cloud_exadata_database_configuration`. The backing Database module exposes `cloud_exadata_infrastructures_configuration`, `cloud_vm_clusters_configuration`, `exascale_db_storage_vaults_configuration`, `cloud_db_homes_configuration`, `databases_configuration`, and `pluggable_databases_configuration` as top-level module variables; when using this Orchestrator/RMS facade, wrap those objects under `cloud_exadata_database_configuration`.
+
+**Notes for ExaDB-XS:**
+
+- Configure resources under `exadb_xs_configuration`. ExaDB-XS does not create or require a Cloud Exadata Infrastructure.
+- The configuration can contain `exascale_db_storage_vaults`, `exadb_vm_clusters`, `cloud_db_homes_configuration`, `databases_configuration`, and `pluggable_databases_configuration`. Vault-only configurations are supported.
+- Pass existing resource references through `exadb_xs_dependency` as a module-native object or a path to `exadb_xs_output.json`. RMS Facade callers provide that artifact through their dependency files.
+- `exadb_xs_output.json` contains the `exascale_db_storage_vaults`, `exadb_vm_clusters`, `database_homes`, `databases`, and `pluggable_databases` dependency maps. RMS Facade can persist these maps as JSON or YAML using its existing destinations and `save_output` option.
+- Availability-domain short names and exact GI-version selection are resolved by the backing Database modules. Each cluster requires exactly one of `grid_image_id` or `gi_version`. Every cluster and local vault requires `availability_domain`, accepting a short name such as `AD-1` or a full OCI name.
 
 **Notes for Autonomous Database:**
 
@@ -93,6 +104,7 @@ oke_configuration | oke_deployments_output.json
 bastions_configuration | bastions_output.json
 ocvs_configuration | ocvs_output.json
 cloud_exadata_database_configuration | cloud_exadata_database_output.json
+exadb_xs_configuration | exadb_xs_output.json
 autonomous_databases_configuration | autonomous_databases_output.json
 autonomous_recovery_service_configuration | autonomous_recovery_service_output.json
 

@@ -22,12 +22,13 @@
 | <a name="module_oci_lz_autonomous_recovery_service"></a> [oci\_lz\_autonomous\_recovery\_service](#module\_oci\_lz\_autonomous\_recovery\_service) | git::https://github.com/oci-landing-zones/terraform-oci-modules-exadata.git//autonomous-recovery-service | release-1.2.0 |
 | <a name="module_oci_lz_bastions"></a> [oci\_lz\_bastions](#module\_oci\_lz\_bastions) | git::https://github.com/oci-landing-zones/terraform-oci-modules-security.git//bastion | v0.2.4 |
 | <a name="module_oci_lz_budgets"></a> [oci\_lz\_budgets](#module\_oci\_lz\_budgets) | git::https://github.com/oci-landing-zones/terraform-oci-modules-governance.git//budgets | v0.1.6 |
-| <a name="module_oci_lz_cloud_exadata_database"></a> [oci\_lz\_cloud\_exadata\_database](#module\_oci\_lz\_cloud\_exadata\_database) | git::https://github.com/oci-landing-zones/terraform-oci-modules-exadata.git//exadata-database | release-1.2.0 |
+| <a name="module_oci_lz_cloud_exadata_database"></a> [oci\_lz\_cloud\_exadata\_database](#module\_oci\_lz\_cloud\_exadata\_database) | git::https://github.com/oci-landing-zones/terraform-oci-modules-oracle-database.git//exadata-database | exascale-v1 |
 | <a name="module_oci_lz_cloud_guard"></a> [oci\_lz\_cloud\_guard](#module\_oci\_lz\_cloud\_guard) | git::https://github.com/oci-landing-zones/terraform-oci-modules-security.git//cloud-guard | v0.2.4 |
 | <a name="module_oci_lz_compartments"></a> [oci\_lz\_compartments](#module\_oci\_lz\_compartments) | git::https://github.com/oci-landing-zones/terraform-oci-modules-iam.git//compartments | v0.3.5 |
 | <a name="module_oci_lz_compute"></a> [oci\_lz\_compute](#module\_oci\_lz\_compute) | git::https://github.com/oci-landing-zones/terraform-oci-modules-workloads.git//cis-compute-storage | v0.2.9 |
 | <a name="module_oci_lz_dynamic_groups"></a> [oci\_lz\_dynamic\_groups](#module\_oci\_lz\_dynamic\_groups) | git::https://github.com/oci-landing-zones/terraform-oci-modules-iam.git//dynamic-groups | v0.3.5 |
 | <a name="module_oci_lz_events"></a> [oci\_lz\_events](#module\_oci\_lz\_events) | git::https://github.com/oci-landing-zones/terraform-oci-modules-observability.git//events | v0.3.0 |
+| <a name="module_oci_lz_exadb_xs"></a> [oci\_lz\_exadb\_xs](#module\_oci\_lz\_exadb\_xs) | git::https://github.com/oci-landing-zones/terraform-oci-modules-oracle-database.git//exadb-xs | exascale-v1 |
 | <a name="module_oci_lz_groups"></a> [oci\_lz\_groups](#module\_oci\_lz\_groups) | git::https://github.com/oci-landing-zones/terraform-oci-modules-iam.git//groups | v0.3.5 |
 | <a name="module_oci_lz_home_region_events"></a> [oci\_lz\_home\_region\_events](#module\_oci\_lz\_home\_region\_events) | git::https://github.com/oci-landing-zones/terraform-oci-modules-observability.git//events | v0.3.0 |
 | <a name="module_oci_lz_identity_domains"></a> [oci\_lz\_identity\_domains](#module\_oci\_lz\_identity\_domains) | git::https://github.com/oci-landing-zones/terraform-oci-modules-iam.git//identity-domains | v0.3.5 |
@@ -58,6 +59,7 @@
 | [local_file.cloud_exadata_database_output](https://registry.terraform.io/providers/hashicorp/local/latest/docs/resources/file) | resource |
 | [local_file.compartments_output](https://registry.terraform.io/providers/hashicorp/local/latest/docs/resources/file) | resource |
 | [local_file.custom_logs_output](https://registry.terraform.io/providers/hashicorp/local/latest/docs/resources/file) | resource |
+| [local_file.exadb_xs_output](https://registry.terraform.io/providers/hashicorp/local/latest/docs/resources/file) | resource |
 | [local_file.identity_domains_output](https://registry.terraform.io/providers/hashicorp/local/latest/docs/resources/file) | resource |
 | [local_file.instances_output](https://registry.terraform.io/providers/hashicorp/local/latest/docs/resources/file) | resource |
 | [local_file.keys_output](https://registry.terraform.io/providers/hashicorp/local/latest/docs/resources/file) | resource |
@@ -95,6 +97,8 @@
 | <a name="input_dynamic_groups_configuration"></a> [dynamic\_groups\_configuration](#input\_dynamic\_groups\_configuration) | n/a | `any` | `null` | no |
 | <a name="input_events_configuration"></a> [events\_configuration](#input\_events\_configuration) | n/a | `any` | `null` | no |
 | <a name="input_exadata_database_dependency"></a> [exadata\_database\_dependency](#input\_exadata\_database\_dependency) | Module-native Exadata Database dependency object or path to cloud\_exadata\_database\_output.json. | `any` | `null` | no |
+| <a name="input_exadb_xs_configuration"></a> [exadb\_xs\_configuration](#input\_exadb\_xs\_configuration) | n/a | `any` | `null` | no |
+| <a name="input_exadb_xs_dependency"></a> [exadb\_xs\_dependency](#input\_exadb\_xs\_dependency) | Module-native ExaDB-XS dependency object or path to exadb\_xs\_output.json. | `any` | `null` | no |
 | <a name="input_fingerprint"></a> [fingerprint](#input\_fingerprint) | n/a | `string` | `null` | no |
 | <a name="input_functions_dependency"></a> [functions\_dependency](#input\_functions\_dependency) | n/a | `any` | `null` | no |
 | <a name="input_groups_configuration"></a> [groups\_configuration](#input\_groups\_configuration) | n/a | `any` | `null` | no |
@@ -152,6 +156,7 @@
 | <a name="output_autonomous_recovery_service_resources"></a> [autonomous\_recovery\_service\_resources](#output\_autonomous\_recovery\_service\_resources) | Provisioned Autonomous Recovery Service resources |
 | <a name="output_cloud_exadata_database_resources"></a> [cloud\_exadata\_database\_resources](#output\_cloud\_exadata\_database\_resources) | Provisioned Cloud Exadata Database resources |
 | <a name="output_compute_resources"></a> [compute\_resources](#output\_compute\_resources) | Provisioned compute resources |
+| <a name="output_exadb_xs_resources"></a> [exadb\_xs\_resources](#output\_exadb\_xs\_resources) | Provisioned ExaDB-XS resources |
 | <a name="output_governance_resources"></a> [governance\_resources](#output\_governance\_resources) | Provisioned governance resources |
 | <a name="output_iam_resources"></a> [iam\_resources](#output\_iam\_resources) | Provisioned identity resources |
 | <a name="output_network_resources"></a> [network\_resources](#output\_network\_resources) | Provisioned networking resources |

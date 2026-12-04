@@ -1,5 +1,12 @@
 # Unreleased - 2.4.2
 
+## Additions
+
+1. Added native ExaDB-XS configuration, dependency forwarding, and resource outputs through the Terraform CLI and RMS Facade.
+2. Added optional Exascale DB Storage Vault configuration and dependency/output support for Exadata-D, including vault-only configurations.
+3. ExaDB-XS and Exadata-D currently use the Database modules integration branch `exascale-v1`. Replace these references with a published module tag containing the changes before releasing the Orchestrator.
+4. The Database module integration requires OCI provider 8.0.0 or later.
+
 ## Fixes
 
 1. Replacing a subnet route-table attachment now leaves the subnet associated with the route table specified by `route_table_key`. Previously, the subnet could revert to the VCN default route table, causing Terraform to plan the same replacement again.
