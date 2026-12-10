@@ -17,16 +17,16 @@ The OCI Landing Zones Orchestrator is a generic Terraform module that orchestrat
 Repository | Referenced Tags/Branches
 -----------|--------------------
 [Identity & Access Management](https://github.com/oci-landing-zones/terraform-oci-modules-iam) | [v0.3.5 tag](https://github.com/oci-landing-zones/terraform-oci-modules-iam/releases/tag/v0.3.5)
-[Networking](https://github.com/oci-landing-zones/terraform-oci-modules-networking) | [v0.9.1 tag](https://github.com/oci-landing-zones/terraform-oci-modules-networking/releases/tag/v0.9.1)
+[Networking](https://github.com/oci-landing-zones/terraform-oci-modules-networking) | [v0.9.2 tag](https://github.com/oci-landing-zones/terraform-oci-modules-networking/releases/tag/v0.9.2)
 [Governance](https://github.com/oci-landing-zones/terraform-oci-modules-governance) | [v0.2.0 tag](https://github.com/oci-landing-zones/terraform-oci-modules-governance/releases/tag/v0.2.0) (tags); [v0.1.6 tag](https://github.com/oci-landing-zones/terraform-oci-modules-governance/releases/tag/v0.1.6) (budgets)
 [Security](https://github.com/oci-landing-zones/terraform-oci-modules-security) | [v0.2.4 tag](https://github.com/oci-landing-zones/terraform-oci-modules-security/releases/tag/v0.2.4)
 [Observability & Monitoring](https://github.com/oci-landing-zones/terraform-oci-modules-observability) | [v0.3.0 tag](https://github.com/oci-landing-zones/terraform-oci-modules-observability/releases/tag/v0.3.0)
 [Workloads](https://github.com/oci-landing-zones/terraform-oci-modules-workloads) | [v0.2.9 tag](https://github.com/oci-landing-zones/terraform-oci-modules-workloads/releases/tag/v0.2.9)
 [OKE Deployments](https://github.com/oci-landing-zones/terraform-oci-modules-workloads/tree/v0.3.0/cis-oke) | v0.3.0
 [OCVS Workloads](https://github.com/oci-landing-zones/terraform-oci-workloads-ocvs) | [v1.1.0 tag](https://github.com/oci-landing-zones/terraform-oci-workloads-ocvs/releases/tag/v1.1.0)
-[Exadata Database](https://github.com/oci-landing-zones/terraform-oci-modules-exadata/tree/release-1.2.0/exadata-database) | [release-1.2.0 branch](https://github.com/oci-landing-zones/terraform-oci-modules-exadata/tree/release-1.2.0)
-[Autonomous Database](https://github.com/oci-landing-zones/terraform-oci-modules-exadata/tree/release-1.2.0/autonomous-database) | [release-1.2.0 branch](https://github.com/oci-landing-zones/terraform-oci-modules-exadata/tree/release-1.2.0)
-[Autonomous Recovery Service](https://github.com/oci-landing-zones/terraform-oci-modules-exadata/tree/release-1.2.0/autonomous-recovery-service) | [release-1.2.0 branch](https://github.com/oci-landing-zones/terraform-oci-modules-exadata/tree/release-1.2.0)
+[Exadata Database](https://github.com/oci-landing-zones/terraform-oci-modules-oracle-database/tree/v1.2.0/exadata-database) | [v1.2.0 tag](https://github.com/oci-landing-zones/terraform-oci-modules-oracle-database/releases/tag/v1.2.0)
+[Autonomous Database](https://github.com/oci-landing-zones/terraform-oci-modules-oracle-database/tree/v1.2.0/autonomous-database) | [v1.2.0 tag](https://github.com/oci-landing-zones/terraform-oci-modules-oracle-database/releases/tag/v1.2.0)
+[Autonomous Recovery Service](https://github.com/oci-landing-zones/terraform-oci-modules-oracle-database/tree/v1.2.0/autonomous-recovery-service) | [v1.2.0 tag](https://github.com/oci-landing-zones/terraform-oci-modules-oracle-database/releases/tag/v1.2.0)
 
 Such approach allows for the build out of custom Landing Zones in a declarative fashion, without any Terraform coding knowledge.
 
@@ -60,7 +60,7 @@ Below are the output file names that are generated for the respective configurat
 - Terraform root callers can pass either that JSON file path or the equivalent HCL object through `exadata_database_dependency`. RMS Facade callers add the JSON or YAML output file to the dependency files configured for their selected dependency source.
 - Downstream configurations may then reference upstream Exadata resources by logical key wherever the backing module accepts an Exadata dependency, including VM Cluster infrastructure, DB Home VM Cluster, CDB DB Home or source database, and PDB container or clone source.
 - DB Home and CDB `kms_key_id` values may be literal key OCIDs or logical keys from `keys_output.json` / `kms_dependency`; the Orchestrator forwards the normalized KMS dependency to Exadata Database without owning its resolution or validation semantics.
-- For Orchestrator usage, Exadata Cloud Service module inputs must be nested under `cloud_exadata_database_configuration`. Upstream `terraform-oci-modules-exadata` examples expose `cloud_exadata_infrastructures_configuration`, `cloud_vm_clusters_configuration`, `cloud_db_homes_configuration`, `databases_configuration`, and `pluggable_databases_configuration` as top-level module variables; when using this Orchestrator/RMS facade, wrap those objects under `cloud_exadata_database_configuration`.
+- For Orchestrator usage, Exadata Cloud Service module inputs must be nested under `cloud_exadata_database_configuration`. Upstream `terraform-oci-modules-oracle-database` examples expose `cloud_exadata_infrastructures_configuration`, `cloud_vm_clusters_configuration`, `cloud_db_homes_configuration`, `databases_configuration`, and `pluggable_databases_configuration` as top-level module variables; when using this Orchestrator/RMS facade, wrap those objects under `cloud_exadata_database_configuration`.
 
 **Notes for Autonomous Database:**
 
