@@ -1,3 +1,21 @@
+# December 10, 2026 Release Notes - 2.4.2
+
+## Breaking changes
+
+1. [Networking v0.9.2](https://github.com/oci-landing-zones/terraform-oci-modules-networking/releases/tag/v0.9.2) replaces `dynamic_routing_gateways.*.default_drg_route_tables` with a scalar `drg_route_table_id` on each IPSec tunnel and provisioned private FastConnect circuit. Upgrade Orchestrator and the network configuration in the same plan.
+   - For VPN, copy `default_drg_route_tables.ipsec_tunnel.drg_route_table_id` to `tunnels_management.tunnel_1.drg_route_table_id` and `tunnels_management.tunnel_2.drg_route_table_id` on each affected IPSec connection.
+   - For FastConnect, copy `default_drg_route_tables.virtual_circuit.drg_route_table_id` to `drg_route_table_id` on each affected private circuit.
+   - Keep the same table OCID or key, which must be known during planning, and remove `default_drg_route_tables` after copying the assignments. Terraform recreates the management entries at new addresses. Check that the plan keeps the existing OCI attachments.
+
+## Fixes
+
+1. Replacing a subnet route-table attachment now leaves the subnet associated with the route table specified by `route_table_key`. Previously, the subnet could revert to the VCN default route table, causing Terraform to plan the same replacement again.
+2. Exadata Database, Autonomous Database, and Autonomous Recovery Service now use the published Oracle Database v1.2.0 tag so Terraform initialization uses a stable source ref.
+
+## Known issues
+
+- Site-to-Site VPN configurations can fail during Terraform planning when Orchestrator runs as the root module because the networking output includes sensitive tunnel values. Use the Resource Manager facade for these configurations.
+
 # November 4, 2026 Release Notes - 2.4.1
 
 ## Fixes

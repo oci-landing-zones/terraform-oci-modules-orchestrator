@@ -38,7 +38,7 @@ module "oci_lz_oke_v2" {
   cluster_configuration   = each.value.cluster_configuration
   workers_configuration   = try(each.value.workers_configuration, null)
   compartments_dependency = local.compartments_dependency
-  network_dependency      = local.network_dependency
+  network_dependency      = local.network_foundation_dependency
   kms_dependency          = local.kms_dependency
 }
 
@@ -54,7 +54,7 @@ module "oci_lz_ocvs" {
 
 module "oci_lz_autonomous_recovery_service" {
   count  = var.autonomous_recovery_service_configuration != null ? 1 : 0
-  source = "git::https://github.com/oci-landing-zones/terraform-oci-modules-exadata.git//autonomous-recovery-service?ref=release-1.2.0"
+  source = "git::https://github.com/oci-landing-zones/terraform-oci-modules-oracle-database.git//autonomous-recovery-service?ref=v1.2.0"
   providers = {
     oci      = oci
     oci.home = oci.home
@@ -62,13 +62,13 @@ module "oci_lz_autonomous_recovery_service" {
 
   autonomous_recovery_service_configuration = var.autonomous_recovery_service_configuration
   compartments_dependency                   = local.compartments_dependency
-  network_dependency                        = local.network_dependency
+  network_dependency                        = local.network_foundation_dependency
 }
 
 module "oci_lz_cloud_exadata_database" {
   depends_on = [module.oci_lz_zpr] # cloud_exadata_database_configuration may have ZPR attributes that must exist up front.
   count      = var.cloud_exadata_database_configuration != null ? 1 : 0
-  source     = "git::https://github.com/oci-landing-zones/terraform-oci-modules-exadata.git//exadata-database?ref=release-1.2.0"
+  source     = "git::https://github.com/oci-landing-zones/terraform-oci-modules-oracle-database.git//exadata-database?ref=v1.2.0"
 
   cloud_exadata_infrastructures_configuration = try(var.cloud_exadata_database_configuration.cloud_exadata_infrastructures_configuration, null)
   cloud_vm_clusters_configuration             = try(var.cloud_exadata_database_configuration.cloud_vm_clusters_configuration, null)
@@ -89,7 +89,7 @@ module "oci_lz_cloud_exadata_database" {
 module "oci_lz_autonomous_databases" {
   depends_on = [module.oci_lz_zpr] # autonomous_databases_configuration may have ZPR attributes that must exist up front.
   count      = var.autonomous_databases_configuration != null ? 1 : 0
-  source     = "git::https://github.com/oci-landing-zones/terraform-oci-modules-exadata.git//autonomous-database?ref=release-1.2.0"
+  source     = "git::https://github.com/oci-landing-zones/terraform-oci-modules-oracle-database.git//autonomous-database?ref=v1.2.0"
   providers = {
     oci      = oci
     oci.home = oci.home
@@ -98,7 +98,7 @@ module "oci_lz_autonomous_databases" {
   tenancy_ocid                       = var.tenancy_ocid
   autonomous_databases_configuration = var.autonomous_databases_configuration
   compartments_dependency            = local.compartments_dependency
-  network_dependency                 = local.network_dependency
+  network_dependency                 = local.network_foundation_dependency
   kms_dependency                     = local.kms_dependency
   vaults_dependency                  = local.vaults_dependency
   databases_dependency               = local.databases_dependency
