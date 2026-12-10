@@ -1,4 +1,4 @@
-# Unreleased - 2.4.2
+# December 10, 2026 Release Notes - 2.4.2
 
 ## Breaking changes
 
@@ -11,6 +11,10 @@
 
 1. Replacing a subnet route-table attachment now leaves the subnet associated with the route table specified by `route_table_key`. Previously, the subnet could revert to the VCN default route table, causing Terraform to plan the same replacement again.
 2. Exadata Database, Autonomous Database, and Autonomous Recovery Service now use the published Oracle Database v1.2.0 tag so Terraform initialization uses a stable source ref.
+
+## Known issues
+
+- Site-to-Site VPN configurations can fail during Terraform planning when Orchestrator runs as the root module because the networking output includes sensitive tunnel values. Use the Resource Manager facade for these configurations.
 
 # November 4, 2026 Release Notes - 2.4.1
 
