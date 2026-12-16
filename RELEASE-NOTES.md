@@ -1,4 +1,4 @@
-# Unreleased - 2.4.3
+# December 16, 2026 Release Notes - 2.4.3
 
 ## Fixes
 
