@@ -1,3 +1,18 @@
+# December 16, 2026 Release Notes - 2.4.3
+
+## Fixes
+
+1. Site-to-Site VPN configurations now plan successfully with Orchestrator as the Terraform root module. [Networking v0.10.0](https://github.com/oci-landing-zones/terraform-oci-modules-networking/releases/tag/v0.10.0) omits sensitive credentials from the aggregate network output. See [Operating Entities issue #299](https://github.com/oci-landing-zones/oci-landing-zone-operating-entities/issues/299).
+
+## Breaking changes
+
+1. The root `network_resources` output no longer includes these credential fields:
+   - `ipsec_tunnels_management[*].shared_secret`
+   - `dns_tsig_keys[*].secret`
+   - `fast_connect_virtual_circuits.fast_connect_virtual_circuits[*].cross_connect_mappings[*].bgp_md5auth_key`
+
+   Update consumers of these fields to read the values from their credential source. Terraform still accepts the same resource inputs, and state can still contain the credentials.
+
 # December 10, 2026 Release Notes - 2.4.2
 
 ## Breaking changes
