@@ -111,14 +111,16 @@ Local File System (*)         | JSON, YAML                  | Local file system 
 
 ## Flow Logs for VCNs and Subnets
 
-In `logging_configuration`, choose one method per target to avoid duplicate logs.
+**We strongly recommend `service_logs` for new configurations.** Terraform can plan each log before OCI assigns an OCID to the VCN or subnet.
 
 | Method | When to use it |
 | --- | --- |
-| `flow_logs` | Discover existing VCNs or subnets in a compartment. Terraform must know the compartment OCID at plan time. New subnets may appear on a later apply. |
 | `service_logs` | Log a specific VCN or subnet, including one created in the same apply. |
+| `flow_logs` | Discover existing VCNs or subnets in a compartment. Terraform must know the compartment OCID at plan time. New targets may require a later apply. See [discovery limitations][flow-log-issues]. |
 
-For `service_logs`, give each log a stable map key. Set `service` to `flowlogs`, `category` to `vcn` or `subnet`, and `resource_id` to the target's configuration key or OCID.
+In `logging_configuration.service_logs`, give each log a stable map key. Set `service` to `flowlogs`, `category` to `vcn` or `subnet`, and `resource_id` to the target's configuration key or OCID.
+
+You can keep existing `flow_logs` rules. Use only one method per target to avoid duplicate logs.
 
 ## How to Invoke the Orchestrator
 
@@ -272,4 +274,6 @@ Released under the Universal Permissive License v1.0 as shown at
 
 ## Known Issues
 
-None.
+If Terraform reports `Invalid for_each argument` during flow log discovery, see the [Logging module's troubleshooting guidance][flow-log-issues].
+
+[flow-log-issues]: https://github.com/oci-landing-zones/terraform-oci-modules-observability/blob/v0.3.1/logging/README.md#issues
