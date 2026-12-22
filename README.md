@@ -17,12 +17,12 @@ The OCI Landing Zones Orchestrator is a generic Terraform module that orchestrat
 Repository | Referenced Tags/Branches
 -----------|--------------------
 [Identity & Access Management](https://github.com/oci-landing-zones/terraform-oci-modules-iam) | [v0.3.5 tag](https://github.com/oci-landing-zones/terraform-oci-modules-iam/releases/tag/v0.3.5)
-[Networking](https://github.com/oci-landing-zones/terraform-oci-modules-networking) | [v0.10.0 tag](https://github.com/oci-landing-zones/terraform-oci-modules-networking/releases/tag/v0.10.0)
+[Networking](https://github.com/oci-landing-zones/terraform-oci-modules-networking) | [v0.10.1 tag](https://github.com/oci-landing-zones/terraform-oci-modules-networking/releases/tag/v0.10.1)
 [Governance](https://github.com/oci-landing-zones/terraform-oci-modules-governance) | [v0.2.0 tag](https://github.com/oci-landing-zones/terraform-oci-modules-governance/releases/tag/v0.2.0) (tags); [v0.1.6 tag](https://github.com/oci-landing-zones/terraform-oci-modules-governance/releases/tag/v0.1.6) (budgets)
 [Security](https://github.com/oci-landing-zones/terraform-oci-modules-security) | [v0.2.4 tag](https://github.com/oci-landing-zones/terraform-oci-modules-security/releases/tag/v0.2.4)
-[Observability & Monitoring](https://github.com/oci-landing-zones/terraform-oci-modules-observability) | [v0.3.0 tag](https://github.com/oci-landing-zones/terraform-oci-modules-observability/releases/tag/v0.3.0)
+[Observability & Monitoring](https://github.com/oci-landing-zones/terraform-oci-modules-observability) | [v0.3.1 tag](https://github.com/oci-landing-zones/terraform-oci-modules-observability/releases/tag/v0.3.1) (Logging), [v0.3.0 tag](https://github.com/oci-landing-zones/terraform-oci-modules-observability/releases/tag/v0.3.0) (other modules)
 [Workloads](https://github.com/oci-landing-zones/terraform-oci-modules-workloads) | [v0.2.9 tag](https://github.com/oci-landing-zones/terraform-oci-modules-workloads/releases/tag/v0.2.9)
-[OKE Deployments](https://github.com/oci-landing-zones/terraform-oci-modules-workloads/tree/v0.3.0/cis-oke) | v0.3.0
+[OKE Deployments](https://github.com/oci-landing-zones/terraform-oci-modules-workloads/tree/v0.3.1/cis-oke) | v0.3.1
 [OCVS Workloads](https://github.com/oci-landing-zones/terraform-oci-workloads-ocvs) | [v1.1.0 tag](https://github.com/oci-landing-zones/terraform-oci-workloads-ocvs/releases/tag/v1.1.0)
 [Exadata Database](https://github.com/oci-landing-zones/terraform-oci-modules-oracle-database/tree/v1.2.0/exadata-database) | [v1.2.0 tag](https://github.com/oci-landing-zones/terraform-oci-modules-oracle-database/releases/tag/v1.2.0)
 [Autonomous Database](https://github.com/oci-landing-zones/terraform-oci-modules-oracle-database/tree/v1.2.0/autonomous-database) | [v1.2.0 tag](https://github.com/oci-landing-zones/terraform-oci-modules-oracle-database/releases/tag/v1.2.0)
@@ -40,7 +40,7 @@ Tag namespaces and definitions precede compartments. Each tag default uses its t
 
 This module requires Terraform binary version 1.5.0 or greater.
 
-The OCI Terraform Provider version must be 6.29.0 or greater.
+Orchestrator requires OCI provider 8.19.0 or later. Terraform resolves this requirement from the OKE module even when the configuration has no OKE clusters.
 
 ### IAM Permissions
 

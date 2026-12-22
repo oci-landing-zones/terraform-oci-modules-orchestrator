@@ -1,3 +1,18 @@
+# Unreleased - 2.4.4
+
+## Fixes
+
+1. [Networking v0.10.1](https://github.com/oci-landing-zones/terraform-oci-modules-networking/releases/tag/v0.10.1) keeps known VCN IDs available for DNS discovery during in-place tag and CIDR updates. This avoids unnecessary DNS resolver and endpoint replacements.
+2. Orchestrator now waits for Zero Trust Packet Routing (ZPR) only where Networking needs it. Compartment changes no longer delay unrelated DNS, DRG attachment and Oracle Services Network lookups through a module-wide dependency. Network load balancers on existing subnets also wait for ZPR.
+3. [Observability v0.3.1](https://github.com/oci-landing-zones/terraform-oci-modules-observability/releases/tag/v0.3.1) fixes discovery of existing flow log targets during upstream updates and an intermittent planning failure on Terraform 1.5. Existing log addresses stay the same. Compartment-wide rules can discover new subnets on a later apply. See [issue #90](https://github.com/oci-landing-zones/terraform-oci-modules-orchestrator/issues/90).
+4. [Workloads v0.3.1](https://github.com/oci-landing-zones/terraform-oci-modules-workloads/releases/tag/v0.3.1) fixes OKE v2 planning when subnet creation is disabled or network security group IDs are unknown until apply.
+
+## Upgrade notes
+
+Upgrading from 2.4.3 requires no configuration or state migration. OKE v2 and Logging resources may show in-place updates to the `ocilz-terraform-module` tag. Review any remaining [DNS forwarding endpoint replacements](https://github.com/oci-landing-zones/terraform-oci-modules-networking/tree/v0.10.1#replacing-a-dns-forwarding-endpoint) before applying.
+
+OKE v2 now allows OCI provider 8.19.0 or later with no upper bound. Terraform keeps a compatible locked version during normal initialization. Without a lock file or with `terraform init -upgrade`, Terraform can select a newer major version even when no OKE clusters are configured.
+
 # December 16, 2026 Release Notes - 2.4.3
 
 ## Fixes
