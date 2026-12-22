@@ -109,6 +109,17 @@ Local File System (*)         | JSON, YAML                  | Local file system 
 
 (*) Configurations Source type of Local File System is currently not supported for deployments in Resource Manager service. It can only be used when deploying with Terraform CLI.
 
+## Flow Logs for VCNs and Subnets
+
+In `logging_configuration`, choose one method per target to avoid duplicate logs.
+
+| Method | When to use it |
+| --- | --- |
+| `flow_logs` | Discover existing VCNs or subnets in a compartment. Terraform must know the compartment OCID at plan time. New subnets may appear on a later apply. |
+| `service_logs` | Log a specific VCN or subnet, including one created in the same apply. |
+
+For `service_logs`, give each log a stable map key. Set `service` to `flowlogs`, `category` to `vcn` or `subnet`, and `resource_id` to the target's configuration key or OCID.
+
 ## How to Invoke the Orchestrator
 
 Before anything, have your configurations (and dependencies, if any) ready and accessible. This repository has sample configurations in [*./examples/vision/iam/config*](./examples/vision/iam/config), [*./examples/vision/security/config*](./examples/vision/security/config) and [*./examples/vision/network/config*](./examples/vision/network/config) folders.

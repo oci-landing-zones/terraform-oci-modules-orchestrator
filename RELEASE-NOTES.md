@@ -5,7 +5,7 @@
 1. Site-to-Site VPN configurations now plan successfully with Orchestrator as the Terraform root module. [Networking v0.10.1](https://github.com/oci-landing-zones/terraform-oci-modules-networking/releases/tag/v0.10.1) omits sensitive credentials from the aggregate network output. See [Operating Entities issue #299](https://github.com/oci-landing-zones/oci-landing-zone-operating-entities/issues/299).
 2. In-place changes to VCN tags and CIDR blocks now keep known VCN IDs available for DNS discovery. This avoids unnecessary DNS resolver and endpoint replacements.
 3. Networking now waits for Zero Trust Packet Routing (ZPR) only where needed. This keeps unrelated lookups available during compartment updates and ensures network load balancers on existing subnets wait for ZPR.
-4. [Observability v0.3.1](https://github.com/oci-landing-zones/terraform-oci-modules-observability/releases/tag/v0.3.1) fixes discovery of existing flow log targets during upstream updates and an intermittent planning failure on Terraform 1.5. Existing log addresses stay the same. Compartment-wide rules can discover new subnets on a later apply. See [issue #90](https://github.com/oci-landing-zones/terraform-oci-modules-orchestrator/issues/90).
+4. [Observability v0.3.1](https://github.com/oci-landing-zones/terraform-oci-modules-observability/releases/tag/v0.3.1) fixes discovery of existing flow log targets during upstream updates and an intermittent planning failure on Terraform 1.5. Compartment-wide discovery requires the compartment OCID at plan time. New subnets in existing compartments may appear on a later apply. See [issue #90](https://github.com/oci-landing-zones/terraform-oci-modules-orchestrator/issues/90).
 5. [Workloads v0.3.1](https://github.com/oci-landing-zones/terraform-oci-modules-workloads/releases/tag/v0.3.1) fixes OKE v2 planning when subnet creation is disabled or network security group IDs are unknown until apply.
 
 ## Breaking changes
@@ -19,7 +19,11 @@
 
 ## Upgrade notes
 
-OKE v2 and Logging resources may show in-place updates to the `ocilz-terraform-module` tag. Review any remaining [DNS forwarding endpoint replacements](https://github.com/oci-landing-zones/terraform-oci-modules-networking/tree/v0.10.1#replacing-a-dns-forwarding-endpoint) before applying.
+Existing `flow_logs` configurations require no migration. Renaming a VCN or subnet can change its log's Terraform address. Incomplete discovery results can also cause Terraform to plan log deletions. Check each planned deletion against the target OCID before applying.
+
+If you switch from `flow_logs` to `service_logs`, match each log by log group, service, category and target OCID. Use a Terraform `moved` block to map each existing log address to its new address. Verify that the plan shows a move for each log and no unexpected creations or deletions.
+
+Networking, OKE v2 and Logging resources may show in-place updates to the `ocilz-terraform-module` tag. Review any remaining [DNS forwarding endpoint replacements](https://github.com/oci-landing-zones/terraform-oci-modules-networking/tree/v0.10.1#replacing-a-dns-forwarding-endpoint) before applying.
 
 OKE v2 now allows OCI provider 8.19.0 or later with no upper bound. Terraform keeps a compatible locked version during normal initialization. Without a lock file or with `terraform init -upgrade`, Terraform can select a newer major version even when no OKE clusters are configured.
 
