@@ -17,12 +17,12 @@ The OCI Landing Zones Orchestrator is a generic Terraform module that orchestrat
 Repository | Referenced Tags/Branches
 -----------|--------------------
 [Identity & Access Management](https://github.com/oci-landing-zones/terraform-oci-modules-iam) | [v0.3.5 tag](https://github.com/oci-landing-zones/terraform-oci-modules-iam/releases/tag/v0.3.5)
-[Networking](https://github.com/oci-landing-zones/terraform-oci-modules-networking) | [v0.9.2 tag](https://github.com/oci-landing-zones/terraform-oci-modules-networking/releases/tag/v0.9.2)
+[Networking](https://github.com/oci-landing-zones/terraform-oci-modules-networking) | [v0.10.1 tag](https://github.com/oci-landing-zones/terraform-oci-modules-networking/releases/tag/v0.10.1)
 [Governance](https://github.com/oci-landing-zones/terraform-oci-modules-governance) | [v0.2.0 tag](https://github.com/oci-landing-zones/terraform-oci-modules-governance/releases/tag/v0.2.0) (tags); [v0.1.6 tag](https://github.com/oci-landing-zones/terraform-oci-modules-governance/releases/tag/v0.1.6) (budgets)
 [Security](https://github.com/oci-landing-zones/terraform-oci-modules-security) | [v0.2.4 tag](https://github.com/oci-landing-zones/terraform-oci-modules-security/releases/tag/v0.2.4)
-[Observability & Monitoring](https://github.com/oci-landing-zones/terraform-oci-modules-observability) | [v0.3.0 tag](https://github.com/oci-landing-zones/terraform-oci-modules-observability/releases/tag/v0.3.0)
+[Observability & Monitoring](https://github.com/oci-landing-zones/terraform-oci-modules-observability) | [v0.3.1 tag](https://github.com/oci-landing-zones/terraform-oci-modules-observability/releases/tag/v0.3.1) (Logging), [v0.3.0 tag](https://github.com/oci-landing-zones/terraform-oci-modules-observability/releases/tag/v0.3.0) (other modules)
 [Workloads](https://github.com/oci-landing-zones/terraform-oci-modules-workloads) | [v0.2.9 tag](https://github.com/oci-landing-zones/terraform-oci-modules-workloads/releases/tag/v0.2.9)
-[OKE Deployments](https://github.com/oci-landing-zones/terraform-oci-modules-workloads/tree/v0.3.0/cis-oke) | v0.3.0
+[OKE Deployments](https://github.com/oci-landing-zones/terraform-oci-modules-workloads/tree/v0.3.1/cis-oke) | v0.3.1
 [OCVS Workloads](https://github.com/oci-landing-zones/terraform-oci-workloads-ocvs) | [v1.1.0 tag](https://github.com/oci-landing-zones/terraform-oci-workloads-ocvs/releases/tag/v1.1.0)
 [Exadata Database](https://github.com/oci-landing-zones/terraform-oci-modules-oracle-database/tree/v1.2.0/exadata-database) | [v1.2.0 tag](https://github.com/oci-landing-zones/terraform-oci-modules-oracle-database/releases/tag/v1.2.0)
 [Autonomous Database](https://github.com/oci-landing-zones/terraform-oci-modules-oracle-database/tree/v1.2.0/autonomous-database) | [v1.2.0 tag](https://github.com/oci-landing-zones/terraform-oci-modules-oracle-database/releases/tag/v1.2.0)
@@ -40,7 +40,7 @@ Tag namespaces and definitions precede compartments. Each tag default uses its t
 
 This module requires Terraform binary version 1.5.0 or greater.
 
-The OCI Terraform Provider version must be 6.29.0 or greater.
+Orchestrator requires OCI provider 8.19.0 or later. Terraform resolves this requirement from the OKE module even when the configuration has no OKE clusters.
 
 ### IAM Permissions
 
@@ -108,6 +108,19 @@ Plain Public URLs             | JSON, YAML                  | Private GitHub rep
 Local File System (*)         | JSON, YAML                  | Local file system                             | JSON, YAML               | Dependency files available in local file system where Terraform is executed.
 
 (*) Configurations Source type of Local File System is currently not supported for deployments in Resource Manager service. It can only be used when deploying with Terraform CLI.
+
+## Flow Logs for VCNs and Subnets
+
+**We strongly recommend `service_logs` for new configurations.** Terraform can plan each log before OCI assigns an OCID to the VCN or subnet.
+
+| Method | When to use it |
+| --- | --- |
+| `service_logs` | Log a specific VCN or subnet, including one created in the same apply. |
+| `flow_logs` | Discover existing VCNs or subnets in a compartment. Terraform must know the compartment OCID at plan time. New targets may require a later apply. See [discovery limitations][flow-log-issues]. |
+
+In `logging_configuration.service_logs`, give each log a stable map key. Set `service` to `flowlogs`, `category` to `vcn` or `subnet`, and `resource_id` to the target's configuration key or OCID.
+
+You can keep existing `flow_logs` rules. Use only one method per target to avoid duplicate logs.
 
 ## How to Invoke the Orchestrator
 
@@ -261,4 +274,6 @@ Released under the Universal Permissive License v1.0 as shown at
 
 ## Known Issues
 
-None.
+If Terraform reports `Invalid for_each argument` during flow log discovery, see the [Logging module's troubleshooting guidance][flow-log-issues].
+
+[flow-log-issues]: https://github.com/oci-landing-zones/terraform-oci-modules-observability/blob/v0.3.1/logging/README.md#issues

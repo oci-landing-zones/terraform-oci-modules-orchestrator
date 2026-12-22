@@ -69,7 +69,7 @@ locals {
 
 module "oci_lz_logging" {
   count                   = var.logging_configuration != null ? 1 : 0
-  source                  = "git::https://github.com/oci-landing-zones/terraform-oci-modules-observability.git//logging?ref=v0.3.0"
+  source                  = "git::https://github.com/oci-landing-zones/terraform-oci-modules-observability.git//logging?ref=v0.3.1"
   tenancy_ocid            = var.tenancy_ocid
   logging_configuration   = local.logging_configuration
   compartments_dependency = local.compartments_dependency
