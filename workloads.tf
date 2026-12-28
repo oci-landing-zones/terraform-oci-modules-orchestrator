@@ -32,7 +32,7 @@ module "oci_lz_oke" {
 
 module "oci_lz_oke_v2" {
   for_each                = { for k in(var.oke_configuration == null ? [] : keys(var.oke_configuration)) : k => var.oke_configuration[k] }
-  source                  = "git::https://github.com/oci-landing-zones/terraform-oci-modules-workloads.git//cis-oke?ref=v0.3.0"
+  source                  = "git::https://github.com/oci-landing-zones/terraform-oci-modules-workloads.git//cis-oke?ref=v0.3.1"
   providers               = { oci = oci }
   tenancy_id              = var.tenancy_ocid
   cluster_configuration   = each.value.cluster_configuration
