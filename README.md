@@ -122,6 +122,10 @@ In `logging_configuration.service_logs`, give each log a stable map key. Set `se
 
 You can keep existing `flow_logs` rules. Use only one method per target to avoid duplicate logs.
 
+## Flow Logs for VNICs and Network Load Balancers
+
+Create new VNICs and network load balancers before adding `flow_logs` rules with `target_resource_type = "vnic"`. Follow the Logging module's [two-step deployment instructions][vnic-flow-logs].
+
 ## How to Invoke the Orchestrator
 
 Before anything, have your configurations (and dependencies, if any) ready and accessible. This repository has sample configurations in [*./examples/vision/iam/config*](./examples/vision/iam/config), [*./examples/vision/security/config*](./examples/vision/security/config) and [*./examples/vision/network/config*](./examples/vision/network/config) folders.
@@ -277,3 +281,4 @@ Released under the Universal Permissive License v1.0 as shown at
 If Terraform reports `Invalid for_each argument` during flow log discovery, see the [Logging module's troubleshooting guidance][flow-log-issues].
 
 [flow-log-issues]: https://github.com/oci-landing-zones/terraform-oci-modules-observability/blob/v0.3.1/logging/README.md#issues
+[vnic-flow-logs]: https://github.com/oci-landing-zones/terraform-oci-modules-observability/blob/main/logging/README.md#defining-flow-logs
